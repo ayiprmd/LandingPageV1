@@ -28,7 +28,7 @@ export const RandomLetterSwap = ({
             ...transition,
             delay: index * staggerDuration,
           }}
-          className="inline-block"
+          className="inline-block whitespace-pre"
         >
           {letter}
         </motion.span>

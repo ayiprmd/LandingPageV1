@@ -17,22 +17,22 @@ function toError(value) {
 function DefaultFallback({ error, resetError }) {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-[#100e16] p-6 text-[#eeeae4]">
-      <div className="max-w-lg w-full text-center">
+      <div className="max-w-lg w-full rounded-md border border-[#302938] bg-[#14111b] p-8 text-center">
         <h1 className="text-xl font-semibold text-red-400">
           Something went wrong
         </h1>
-        <p className="mt-2 text-sm text-gray-400">
+        <p className="mt-2 text-sm text-[#9e96a6]">
           An error occurred in this section.
         </p>
         {import.meta.env.DEV ? (
-          <pre className="mt-4 overflow-x-auto rounded bg-[#18151f] border border-[#302938] p-3 text-left text-xs text-red-300">
+          <pre className="mt-4 overflow-x-auto rounded-md bg-[#17131f] border border-[#302938] p-3 text-left text-xs text-red-300">
             {error.message || String(error)}
           </pre>
         ) : null}
         <button
           type="button"
           onClick={resetError}
-          className="mt-4 rounded bg-[#a65ee8] px-4 py-2 text-sm text-[#100e16] font-semibold hover:bg-[#b76cf4]"
+          className="mt-5 border border-[#a65ee8] bg-[#a65ee8] px-4 py-2 text-xs uppercase tracking-[.12em] text-[#100e16] font-semibold hover:bg-[#b76cf4] hover:border-[#b76cf4] transition-colors cursor-pointer"
         >
           Try again
         </button>
