@@ -200,7 +200,7 @@ export function ProjectPreviewModal({ project, onClose }) {
                 className="group inline-flex items-center gap-2 border border-[#a65ee8] px-4 py-2.5 text-[10px] uppercase tracking-[.14em] text-[#d7a0fa] transition-all hover:bg-[#a65ee8] hover:text-[#100e16]"
                 data-testid="link-project-github"
               >
-                View on GitHub
+                Lihat di GitHub
                 <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             )}
@@ -209,10 +209,10 @@ export function ProjectPreviewModal({ project, onClose }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border border-[#8b8493] px-4 py-2.5 text-[10px] uppercase tracking-[.14em] text-[#eeeae4] transition-all hover:border-[#b76cf4] hover:bg-[#b76cf4] hover:text-[#100e16]"
+                className="group inline-flex items-center gap-2 border border-[#a65ee8] px-4 py-2.5 text-[10px] uppercase tracking-[.14em] text-[#d7a0fa] transition-all hover:bg-[#a65ee8] hover:text-[#100e16]"
                 data-testid="link-project-demo"
               >
-                Live Demo
+                Lihat Website
                 <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             )}

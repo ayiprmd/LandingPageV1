@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Menu, MoveRight, X } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { JourneyLightbox } from '@/components/JourneyLightbox';
+import { JourneySection } from '@/components/JourneySection';
 import { ProjectPreviewModal } from '@/components/ProjectPreviewModal';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -63,15 +65,20 @@ const projects = [
   {
     id: 3,
     number: '03',
-    label: 'Upcoming',
-    title: 'On Progress.',
-    description: 'Pantau terus untuk proyek mendatang.',
-    cover: '/Project/ComingSoon.jpg',
-    images: ['/Project/ComingSoon.jpg'],
+    label: 'Lokasi',
+    title: 'Lokasi',
+    description: 'LOKASI adalah direktori titik colokan di lingkungan Vokasi Universitas Indonesia.',
+    cover: '/Project Lokasi/1.png',
+    images: [
+      '/Project Lokasi/1.png',
+      '/Project Lokasi/2.png',
+      '/Project Lokasi/3.png',
+      '/Project Lokasi/4.png',
+      '/Project Lokasi/5.png',
+    ],
     github: null,
-    demo: null,
+    demo: 'https://lokasivokasi.web.id/',
     featured: false,
-    muted: true,
     testId: 'card-project-3',
   },
 ];
@@ -94,9 +101,9 @@ const certificates = [
   {
     id: 3,
     number: '03',
-    title: 'UI/UX Design Essentials',
-    issuer: 'Certification Authority',
-    image: '/Project/ComingSoon.jpg',
+    title: 'Web Development (GTNIC 2026)',
+    issuer: 'Garda Tech',
+    image: '/Sertifikat/SertifWeb.jpg',
   },
 ];
 
@@ -105,6 +112,7 @@ const queryClient = new QueryClient();
 const navItems = [
   { label: 'Vision', href: '#vision' },
   { label: 'About Me', href: '#concept' },
+  { label: 'Journey', href: '#journey' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -113,6 +121,7 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
+  const [activeJourneySelection, setActiveJourneySelection] = useState(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselRef = useRef(null);
   const slideRefs = useRef([]);
@@ -132,6 +141,8 @@ function Home() {
   const scrollToProjects = () => scrollTo('#projects');
   const featuredProject = projects.find((project) => project.featured);
   const sideProjects = projects.filter((project) => !project.featured);
+  const whatsappMessage = 'Halo Alif, saya tertarik untuk bekerja sama dengan Anda.';
+  const whatsappUrl = `https://wa.me/6285129793776?text=${encodeURIComponent(whatsappMessage)}`;
 
   useEffect(() => {
     const root = carouselRef.current;
@@ -384,6 +395,13 @@ function Home() {
         </div>
       </section>
 
+      {/* ini journey section bolo */}
+      <JourneySection
+        onSelectPhoto={(journey, photoIndex) =>
+          setActiveJourneySelection({ journey, photoIndex })
+        }
+      />
+
       {/* ini project section */}
       <section id="projects" className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-36">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -391,7 +409,7 @@ function Home() {
             <p className="mono text-[9px] uppercase tracking-[.28em] text-[#a65ee8]">2026</p>
             <h2 className="mt-5 text-4xl font-semibold uppercase tracking-[-.06em] text-[#e9e5dd] md:text-6xl">Proyek.</h2>
           </div>
-          <p className="mono text-[13px] uppercase tracking-[.12em] text-[#716a78]">Beberapa proyek yang terakhir di buat.</p>
+          <p className="text-[13px] uppercase tracking-[.12em] text-[#716a78]">Beberapa proyek yang terakhir di buat.</p>
         </div>
         {/* Mobile & tablet: coverflow carousel */}
         <div className="mt-14 lg:hidden">
@@ -412,7 +430,7 @@ function Home() {
                   }}
                   data-slide-index={index}
                   onClick={() => setActiveProject(project)}
-                  className={`group relative aspect-video w-[90vw] max-w-[640px] shrink-0 snap-center overflow-hidden rounded-md border p-5 text-left cursor-pointer origin-center -mx-7 transition-all duration-300 ease-in-out md:w-[80vw] md:max-w-[760px] md:-mx-8 ${
+                  className={`group relative block aspect-video w-[90vw] max-w-[640px] shrink-0 snap-center overflow-hidden rounded-md border text-left cursor-pointer origin-center -mx-7 transition-all duration-300 ease-in-out md:w-[80vw] md:max-w-[760px] md:-mx-8 ${
                     isActive
                       ? 'z-30 scale-100 opacity-100 shadow-2xl shadow-black/50'
                       : 'z-0 scale-[0.85] opacity-50'
@@ -433,15 +451,15 @@ function Home() {
                     />
                   </div>
                   {!project.muted && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/25 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/45 to-[#100e16]/20" />
                   )}
-                  <div className="relative flex h-full flex-col justify-between">
+                  <div className="absolute inset-0 z-10 flex flex-col justify-between p-5">
                     <span className={`mono text-[9px] uppercase ${project.muted ? 'text-[#716a78]' : 'text-[#e4c8ef]'}`}>
                       {project.number} / {project.label}
                     </span>
                     <div>
-                      <p className="mono text-2xl text-[#ded3e2]">{project.title}</p>
-                      <p className={`mt-2 max-w-[220px] text-xs leading-relaxed ${project.muted ? 'text-[#ffffff]' : 'text-[#d9cedd]'}`}>
+                      <p className="text-2xl font-semibold tracking-[-.04em] text-[#ded3e2]">{project.title}</p>
+                      <p className={`mt-1.5 max-w-[280px] text-xs leading-relaxed ${project.muted ? 'text-[#ffffff]' : 'text-[#d9cedd]'}`}>
                         {project.description}
                       </p>
                     </div>
@@ -481,7 +499,7 @@ function Home() {
           <motion.button
             type="button"
             onClick={() => setActiveProject(featuredProject)}
-            className="group relative aspect-video w-full overflow-hidden rounded-md bg-[#241d2d] p-7 text-left cursor-pointer"
+            className="group relative block aspect-video w-full overflow-hidden rounded-md bg-[#241d2d] text-left cursor-pointer"
             data-testid={featuredProject.testId}
             initial={{ opacity: 0, x: -100, y: 50 }}
             whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -496,12 +514,12 @@ function Home() {
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/20 to-transparent" />
-            <div className="relative flex h-full flex-col justify-between">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/45 to-[#100e16]/20" />
+            <div className="absolute inset-0 z-10 flex flex-col justify-between p-7">
               <span className="mono text-[9px] uppercase text-[#e4c8ef]">{featuredProject.number} / {featuredProject.label}</span>
-              <div className="translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-                <p className="mono text-3xl text-[#FFFFFF]">{featuredProject.title}</p>
-                <p className="mt-3 max-w-[200px] text-xs leading-relaxed text-[#e4dbe8]">{featuredProject.description}</p>
+              <div className="transition-transform duration-500 group-hover:-translate-y-1">
+                <p className="text-3xl font-semibold tracking-[-.04em] text-[#FFFFFF]">{featuredProject.title}</p>
+                <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-[#e4dbe8]">{featuredProject.description}</p>
               </div>
             </div>
           </motion.button>
@@ -512,7 +530,7 @@ function Home() {
                 key={project.id}
                 type="button"
                 onClick={() => setActiveProject(project)}
-                className={`group relative aspect-video w-full overflow-hidden rounded-md border p-6 text-left cursor-pointer ${
+                className={`group relative block aspect-video w-full overflow-hidden rounded-md border text-left cursor-pointer ${
                   project.muted
                     ? 'border-[#26212d] bg-[#1a1620]'
                     : 'border-[#302938] bg-[#17131f]'
@@ -532,14 +550,14 @@ function Home() {
                   />
                 </div>
                 {!project.muted && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#100e16]/95 via-[#100e16]/45 to-[#100e16]/20" />
                 )}
-                <div className="relative flex h-full flex-col justify-between">
+                <div className="absolute inset-0 z-10 flex flex-col justify-between p-6">
                   <span className={`mono text-[9px] uppercase ${project.muted ? 'text-[#716a78]' : 'text-[#e4c8ef]'}`}>
                     {project.number} / {project.label}
                   </span>
-                  <div className="translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-                    <p className="mono text-3xl text-[#ded3e2]">{project.title}</p>
+                  <div className="transition-transform duration-500 group-hover:-translate-y-1">
+                    <p className="text-3xl font-semibold tracking-[-.04em] text-[#ded3e2]">{project.title}</p>
                     <p className={`mt-2 text-xs leading-relaxed ${project.muted ? 'text-[#ffffff]' : 'text-[#d9cedd]'}`}>
                       {project.description}
                     </p>
@@ -598,9 +616,16 @@ function Home() {
           </div>
           <div className="max-w-[260px]">
             <p className="text-sm leading-relaxed text-[#8c8591]">Jangan ragu untuk menghubungi saya jika ada pertanyaan atau peluang kerja sama.</p>
-            <button onClick={handleContact} className="group mt-7 flex items-center gap-3 border border-[#a65ee8] px-5 py-3 text-[10px] uppercase tracking-[.14em] text-[#d7a0fa] transition-all hover:bg-[#a65ee8] hover:text-[#100e16] cursor-pointer" data-testid="button-contact-submit">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleContact}
+              className="group mt-7 inline-flex items-center gap-3 border border-[#a65ee8] px-5 py-3 text-[10px] uppercase tracking-[.14em] text-[#d7a0fa] transition-all hover:bg-[#a65ee8] hover:text-[#100e16] cursor-pointer"
+              data-testid="button-contact-submit"
+            >
               {submitted ? <><Check size={14} /> Message Sent</> : <>Send Message <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></>}
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -625,6 +650,11 @@ function Home() {
       <ProjectPreviewModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
+      />
+
+      <JourneyLightbox
+        selection={activeJourneySelection}
+        onClose={() => setActiveJourneySelection(null)}
       />
     </main>
   );
